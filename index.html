@@ -13,6 +13,17 @@
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Aunt Tilly's Birthday</a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Birthday</a>
+      <a href="letter.html">Letter</a>
+      <a href="cake.html">Cake</a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
   <div class="wrap">
@@ -21,8 +32,8 @@
     <h1><span>Happy Birthday,</span><span class="name">Aunt Tilly!</span></h1>
     
     <p class="lede">A little corner of the internet, painted in every colour you bring into our lives.</p>
-    <div class="birthday-countdown" aria-label="Countdown to Aunt Tilly's birthday">
-      <p class="countdown-title">Counting down to her special day</p>
+    <div class="birthday-countdown" aria-label="Countdown to your birthday">
+      <p class="countdown-title">Counting down to your special day</p>
       <div id="countdown" class="countdown-grid" role="timer" aria-live="polite">
         <div><strong id="countdown-days">0</strong><span>Days</span></div>
         <div><strong id="countdown-hours">0</strong><span>Hours</span></div>
@@ -30,69 +41,11 @@
         <div><strong id="countdown-seconds">0</strong><span>Seconds</span></div>
       </div>
     </div>
-    <button class="btn" id="throw" type="button">YEAH SHE'S A RICH AUNTIE (tap)</button>
+    <button class="btn" id="throw" type="button">YEAH SHE'S A RICH AUNTIE (tap for confetti)</button>
   </div>
 </header>
 
 <main>
-  <section class="letter-band">
-    <div class="wrap">
-      <article class="letter">
-        <h2>Dear Aunt Tilly,</h2>
-        <p>Thank you for the gifts you always give, the best advice, the support you always render and your hospitality. You show up for everyone, and you do it with a smile.</p>
-        <p>Today it is our turn to celebrate you. We hope your day is full of good memories, good food, loud laughter and all the people who love you.</p>
-        <p>Happy birthday. We are so lucky to have you.</p>
-        <p class="sign">With much love</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="wishes">
-    <div class="wrap">
-      <h2>Our wishes for your year</h2>
-      <div class="grid">
-        <div class="tile t-yellow"><h3>Kinship</h3><p>Strong family bond and stable marriage as you yearn to be the best mother, wife and auntie.</p></div>
-        <div class="tile t-orange"><h3>Open Doors</h3><p>More greater opportunities for your business, innovations and financial wisdom you always yearn for.</p></div>
-        <div class="tile t-pink"><h3>The God-factor</h3><p>Your walk with Christ made more meaningful and real.</p></div>
-        <div class="tile t-purple"><h3>Adventure</h3><p>More trips to new places, new stories and plenty of photos to prove it.</p></div>
-        <div class="tile t-blue"><h3>Growth</h3><p>Growing steadily as the strong, resilient family woman you always are.</p></p></div>
-        <div class="tile t-sun"><h3>Love</h3><p>Every bit of what you give, coming right back to you.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="stage">
-    <div class="wrap">
-      <h2>Make a wish</h2>
-      <p class="sub">Close your eyes, think of something wonderful, then blow out the candles.</p>
-      <div id="cakebox">
-        <svg class="cake" viewBox="0 0 300 260" role="img" aria-label="A birthday cake with three lit candles">
-          <defs>
-            <linearGradient id="tier1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>
-            <linearGradient id="tier2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fa7e1e"/><stop offset="1" stop-color="#d62976"/></linearGradient>
-          </defs>
-          <ellipse cx="150" cy="238" rx="135" ry="14" fill="#4f5bd5"/>
-          <rect x="30" y="160" width="240" height="76" rx="14" fill="url(#tier1)"/>
-          <path d="M30 176 Q50 200 70 176 T110 176 T150 176 T190 176 T230 176 T270 176 V160 H30Z" fill="#fff7ee"/>
-          <rect x="68" y="98" width="164" height="66" rx="14" fill="url(#tier2)"/>
-          <path d="M68 114 Q86 134 104 114 T140 114 T176 114 T212 114 T232 114 V98 H68Z" fill="#fff7ee"/>
-          <rect x="100" y="56" width="10" height="44" rx="3" fill="#feda75"/>
-          <rect x="145" y="56" width="10" height="44" rx="3" fill="#4f5bd5"/>
-          <rect x="190" y="56" width="10" height="44" rx="3" fill="#feda75"/>
-          <path class="flame" d="M105 18 C113 30 113 42 105 52 C97 42 97 30 105 18Z" fill="#fa7e1e"/>
-          <path class="flame" d="M150 18 C158 30 158 42 150 52 C142 42 142 30 150 18Z" fill="#fa7e1e"/>
-          <path class="flame" d="M195 18 C203 30 203 42 195 52 C187 42 187 30 195 18Z" fill="#fa7e1e"/>
-          <g class="smoke" fill="none" stroke="#fff7ee" stroke-width="3" stroke-linecap="round">
-            <path d="M105 50 q-8 -10 0 -18 q8 -8 0 -16"/>
-            <path d="M150 50 q-8 -10 0 -18 q8 -8 0 -16"/>
-            <path d="M195 50 q-8 -10 0 -18 q8 -8 0 -16"/>
-          </g>
-        </svg>
-      </div>
-      <button class="btn grad" id="blow" type="button" aria-pressed="false">Blow out the candles</button>
-      <p class="status" id="status" aria-live="polite"></p>
-    </div>
-  </section>
 </main>
 
 <footer>
