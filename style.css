@@ -1,0 +1,148 @@
+/* Layout: full-bleed sunset-gradient hero, a tilted paper letter, a six-tile wishes grid, then a plum cake stage with candles to blow out. */
+:root {
+  --ink: #1a0824;
+  --plum: #2b1040;
+  --paper: #fff7ee;
+  --yellow: #feda75;
+  --orange: #fa7e1e;
+  --pink: #d62976;
+  --purple: #962fbf;
+  --blue: #4f5bd5;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --sun: radial-gradient(circle at 12% 108%, var(--yellow) 0%, var(--orange) 24%, var(--pink) 50%, var(--purple) 74%, var(--blue) 100%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.02; }
+p { margin: 0; }
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sun);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+  padding-bottom: 5.5rem;
+  text-align: center;
+}
+.hero .wrap { position: relative; z-index: 2; }
+.eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-weight: 800;
+  font-size: clamp(2.9rem, 11vw, 7.5rem);
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 40px rgba(26, 8, 36, 0.35);
+}
+.hero h1 span { display: block; }
+.hero h1 .name { font-size: 1.25em; color: #fff; }
+.hero .lede {
+  max-width: 30rem;
+  margin: 1.5rem auto 2rem;
+  font-size: 1.1875rem;
+  text-shadow: 0 2px 20px rgba(26, 8, 36, 0.4);
+}
+.btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(26, 8, 36, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px) scale(1.03); }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.blob { position: absolute; border-radius: 50%; z-index: 1; }
+.b1 { width: 14rem; height: 14rem; left: -4rem; top: 5rem; border: 1.6rem solid rgba(255,255,255,0.22); animation: drift 9s ease-in-out infinite; }
+.b2 { width: 9rem; height: 9rem; right: -2rem; top: 3rem; background: rgba(254, 218, 117, 0.55); animation: drift 11s ease-in-out infinite reverse; }
+.b3 { width: 6rem; height: 6rem; right: 14%; bottom: 2.5rem; border: 1rem solid rgba(79, 91, 213, 0.55); animation: drift 7s ease-in-out infinite; }
+.b4 { width: 4rem; height: 4rem; left: 16%; bottom: 2rem; background: rgba(214, 41, 118, 0.6); animation: drift 8s ease-in-out infinite reverse; }
+@keyframes drift { 50% { transform: translate(0.8rem, -1.2rem) rotate(12deg); } }
+
+/* Letter */
+.letter-band { padding-block: 5rem 3rem; background: var(--ink); }
+.letter {
+  max-width: 38rem;
+  margin-inline: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  transform: rotate(-1.2deg);
+  box-shadow: 0 0 0 6px var(--pink), 0 0 0 12px var(--orange), 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.letter h2 { font-size: clamp(1.9rem, 6vw, 2.8rem); margin-bottom: 1rem; }
+.letter p + p { margin-top: 1rem; }
+.sign { font-family: var(--hand); font-size: 2.1rem; line-height: 1.1; margin-top: 1.5rem; color: var(--purple); }
+
+/* Wishes */
+.wishes { padding-block: 4rem 5rem; background: var(--ink); }
+.wishes h2 { font-size: clamp(2rem, 7vw, 3.6rem); text-align: center; margin-bottom: 2.5rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.tile { border-radius: 1.4rem; padding: 1.6rem 1.4rem 1.8rem; min-width: 0; color: #fff; }
+.tile h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.tile p { font-size: 1rem; }
+.t-yellow { background: linear-gradient(150deg, var(--yellow), var(--orange)); color: var(--ink); }
+.t-orange { background: linear-gradient(150deg, var(--orange), var(--pink)); }
+.t-pink { background: linear-gradient(150deg, var(--pink), var(--purple)); }
+.t-purple { background: linear-gradient(150deg, var(--purple), var(--blue)); }
+.t-blue { background: linear-gradient(150deg, var(--blue), var(--purple)); }
+.t-sun { background: linear-gradient(150deg, var(--yellow), var(--pink)); color: var(--ink); }
+
+/* Cake */
+.stage { background: var(--plum); padding-block: 4.5rem 5rem; text-align: center; }
+.stage h2 { font-size: clamp(2rem, 7vw, 3.4rem); margin-bottom: 0.6rem; }
+.stage .sub { max-width: 28rem; margin: 0 auto 1.5rem; opacity: 0.9; }
+.cake { width: min(20rem, 80%); height: auto; display: block; margin: 0 auto 1.5rem; overflow: visible; }
+.flame { transform-origin: center bottom; transform-box: fill-box; animation: flicker 0.9s ease-in-out infinite alternate; transition: opacity 0.4s, transform 0.4s; }
+.flame:nth-of-type(2) { animation-delay: 0.2s; }
+.flame:nth-of-type(3) { animation-delay: 0.45s; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(0.9, 1.12) rotate(3deg); } }
+.out .flame { opacity: 0; transform: scale(0.2); animation: none; }
+.smoke { opacity: 0; transition: opacity 0.6s; }
+.out .smoke { opacity: 0.7; }
+.btn.grad { background: var(--sun); color: #fff; }
+.status { margin-top: 1rem; min-height: 1.6em; font-family: var(--hand); font-size: 1.7rem; color: var(--yellow); }
+
+footer { padding-block: 2.5rem 3rem; text-align: center; background: var(--ink); font-size: 0.9375rem; opacity: 0.9; }
+footer strong { background: var(--sun); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .flame { animation: none; }
+  .btn { transition: none; }
+}
