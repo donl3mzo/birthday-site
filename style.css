@@ -32,6 +32,47 @@ p { margin: 0; }
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+/* Shared navigation */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(26, 8, 36, 0.96);
+  border-bottom: 1px solid rgba(255, 247, 238, 0.14);
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  max-width: 62rem;
+  min-height: 4.25rem;
+  margin-inline: auto;
+  padding: 0.5rem max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand, .nav-links a {
+  color: var(--paper);
+  text-decoration: none;
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+}
+.nav-links { display: flex; align-items: center; gap: 0.35rem; }
+.nav-links a {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--yellow);
+}
+.brand:focus-visible, .nav-links a:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
 /* Hero */
 .hero {
   position: relative;
@@ -41,6 +82,22 @@ p { margin: 0; }
   padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
   padding-bottom: 5.5rem;
   text-align: center;
+}
+.page-heading {
+  background: var(--sun);
+  padding-block: 4rem;
+  text-align: center;
+}
+.page-heading h1 {
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 40px rgba(26, 8, 36, 0.35);
+}
+.page-heading .lede {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  font-size: 1.15rem;
+  text-shadow: 0 2px 20px rgba(26, 8, 36, 0.4);
 }
 .hero .wrap { position: relative; z-index: 2; }
 .eyebrow {
@@ -187,4 +244,9 @@ footer strong { background: var(--sun); -webkit-background-clip: text; backgroun
 @media (prefers-reduced-motion: reduce) {
   .blob, .flame { animation: none; }
   .btn { transition: none; }
+}
+@media (max-width: 34rem) {
+  .nav-inner { flex-direction: column; justify-content: center; gap: 0.25rem; padding-block: 0.65rem; }
+  .nav-links { width: 100%; justify-content: center; }
+  .nav-links a { padding-inline: 0.7rem; }
 }

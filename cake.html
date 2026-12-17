@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Make a wish, Aunt Tilly!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Aunt Tilly's Birthday</a>
+    <div class="nav-links">
+      <a href="index.html">Birthday</a>
+      <a href="letter.html">Letter</a>
+      <a href="cake.html" aria-current="page">Cake</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-heading">
+  <div class="wrap">
+    <span class="eyebrow">Make a wish</span>
+    <h1>Time for cake!</h1>
+    <p class="lede">Close your eyes, think of something wonderful, then blow out the candles.</p>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="wrap">
+      <div id="cakebox">
+        <svg class="cake" viewBox="0 0 300 260" role="img" aria-label="A birthday cake with three lit candles">
+          <defs>
+            <linearGradient id="tier1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>
+            <linearGradient id="tier2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fa7e1e"/><stop offset="1" stop-color="#d62976"/></linearGradient>
+          </defs>
+          <ellipse cx="150" cy="238" rx="135" ry="14" fill="#4f5bd5"/>
+          <rect x="30" y="160" width="240" height="76" rx="14" fill="url(#tier1)"/>
+          <path d="M30 176 Q50 200 70 176 T110 176 T150 176 T190 176 T230 176 T270 176 V160 H30Z" fill="#fff7ee"/>
+          <rect x="68" y="98" width="164" height="66" rx="14" fill="url(#tier2)"/>
+          <path d="M68 114 Q86 134 104 114 T140 114 T176 114 T212 114 T232 114 V98 H68Z" fill="#fff7ee"/>
+          <rect x="100" y="56" width="10" height="44" rx="3" fill="#feda75"/>
+          <rect x="145" y="56" width="10" height="44" rx="3" fill="#4f5bd5"/>
+          <rect x="190" y="56" width="10" height="44" rx="3" fill="#feda75"/>
+          <path class="flame" d="M105 18 C113 30 113 42 105 52 C97 42 97 30 105 18Z" fill="#fa7e1e"/>
+          <path class="flame" d="M150 18 C158 30 158 42 150 52 C142 42 142 30 150 18Z" fill="#fa7e1e"/>
+          <path class="flame" d="M195 18 C203 30 203 42 195 52 C187 42 187 30 195 18Z" fill="#fa7e1e"/>
+          <g class="smoke" fill="none" stroke="#fff7ee" stroke-width="3" stroke-linecap="round">
+            <path d="M105 50 q-8 -10 0 -18 q8 -8 0 -16"/>
+            <path d="M150 50 q-8 -10 0 -18 q8 -8 0 -16"/>
+            <path d="M195 50 q-8 -10 0 -18 q8 -8 0 -16"/>
+          </g>
+        </svg>
+      </div>
+      <button class="btn grad" id="blow" type="button" aria-pressed="false">Blow out the candles</button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Made with love for <strong>the best Auntie in the world</strong> and yeah she's a CEO. <strong>Happy birthday!</strong></p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 (function () {
 var canvas = document.getElementById('confetti');
-var ctx = canvas.getContext('2d');
+var ctx = canvas ? canvas.getContext('2d') : null;
 var colors = ['#feda75', '#fa7e1e', '#d62976', '#962fbf', '#4f5bd5', '#fff7ee'];
 var parts = [], running = false, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
 var birthday = new Date(2026, 11, 20, 0, 0, 0);
 
 function updateBirthdayCountdown() {
+  var countdown = document.getElementById('countdown');
+  if (!countdown) return;
   var now = new Date();
   var isBirthday = now.getFullYear() === birthday.getFullYear()
     && now.getMonth() === birthday.getMonth()
@@ -35,18 +37,24 @@ function updateBirthdayCountdown() {
   document.getElementById('countdown-seconds').textContent = seconds;
 }
 
-updateBirthdayCountdown();
-setInterval(updateBirthdayCountdown, 1000);
+if (document.getElementById('countdown')) {
+  updateBirthdayCountdown();
+  setInterval(updateBirthdayCountdown, 1000);
+}
 
 function size() {
+  if (!canvas || !ctx) return;
   canvas.width = innerWidth * dpr;
   canvas.height = innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-size();
-addEventListener('resize', size);
+if (canvas && ctx) {
+  size();
+  addEventListener('resize', size);
+}
 
 function burst(x, y, n) {
+  if (!ctx) return;
   for (var i = 0; i < n; i++) {
     var a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
     parts.push({
@@ -62,6 +70,7 @@ function burst(x, y, n) {
 }
 
 function tick() {
+  if (!ctx) return;
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   parts = parts.filter(function (p) { return p.life > 0 && p.y < innerHeight + 40; });
   parts.forEach(function (p) {
@@ -84,12 +93,13 @@ function rain() {
   burst(innerWidth * 0.5, innerHeight * 0.4, 90);
 }
 
-document.getElementById('throw').addEventListener('click', rain);
+var throwButton = document.getElementById('throw');
+if (throwButton) throwButton.addEventListener('click', rain);
 
 var blow = document.getElementById('blow');
 var box = document.getElementById('cakebox');
 var status = document.getElementById('status');
-blow.addEventListener('click', function () {
+if (blow && box && status) blow.addEventListener('click', function () {
   var out = box.classList.toggle('out');
   blow.setAttribute('aria-pressed', out ? 'true' : 'false');
   blow.textContent = out ? 'Light them again' : 'Blow out the candles';
@@ -100,5 +110,5 @@ blow.addEventListener('click', function () {
   }
 });
 
-setTimeout(function () { burst(innerWidth / 2, innerHeight * 0.45, 80); }, 600);
+if (canvas && ctx) setTimeout(function () { burst(innerWidth / 2, innerHeight * 0.45, 80); }, 600);
 })();

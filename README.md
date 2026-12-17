@@ -1,6 +1,6 @@
 # Happy Birthday Auntie
 
-A colourful birthday website with a sunset gradient (yellow, orange, pink, purple, blue), a personal letter, a grid of wishes, confetti and a cake with candles to blow out.
+A colourful three-page birthday website with a sunset gradient (yellow, orange, pink, purple, blue), a personal letter, a grid of wishes, confetti and a cake with candles to blow out.
 
 Built with plain HTML, CSS and JavaScript. No frameworks and no build step.
 
@@ -12,7 +12,9 @@ Open `index.html` in any browser. An internet connection is needed once to load 
 
 | File | What it does |
 | --- | --- |
-| `index.html` | Page content: hero, letter, wishes, cake, footer |
-| `style.css` | Colours (in `:root`), layout and animations |
-| `script.js` | Confetti and the candle button |
+| `index.html` | Birthday greeting and countdown |
+| `letter.html` | Personal letter and birthday wishes |
+| `cake.html` | Birthday cake and interactive candles |
+| `style.css` | Shared navigation, colours, layout and animations |
+| `script.js` | Confetti, countdown and candle button |
 
