@@ -4,6 +4,40 @@ var ctx = canvas.getContext('2d');
 var colors = ['#feda75', '#fa7e1e', '#d62976', '#962fbf', '#4f5bd5', '#fff7ee'];
 var parts = [], running = false, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+var birthday = new Date(2026, 11, 20, 0, 0, 0);
+
+function updateBirthdayCountdown() {
+  var now = new Date();
+  var isBirthday = now.getFullYear() === birthday.getFullYear()
+    && now.getMonth() === birthday.getMonth()
+    && now.getDate() === birthday.getDate();
+
+  if (now >= birthday) {
+    document.getElementById('countdown-days').textContent = '0';
+    document.getElementById('countdown-hours').textContent = '0';
+    document.getElementById('countdown-minutes').textContent = '0';
+    document.getElementById('countdown-seconds').textContent = '0';
+    document.querySelector('.countdown-title').textContent = isBirthday
+      ? "It's her birthday today!"
+      : 'Happy birthday, Auntie!';
+    return;
+  }
+
+  var remaining = birthday - now;
+  var days = Math.floor(remaining / 86400000);
+  var hours = Math.floor((remaining / 3600000) % 24);
+  var minutes = Math.floor((remaining / 60000) % 60);
+  var seconds = Math.floor((remaining / 1000) % 60);
+
+  document.getElementById('countdown-days').textContent = days;
+  document.getElementById('countdown-hours').textContent = hours;
+  document.getElementById('countdown-minutes').textContent = minutes;
+  document.getElementById('countdown-seconds').textContent = seconds;
+}
+
+updateBirthdayCountdown();
+setInterval(updateBirthdayCountdown, 1000);
+
 function size() {
   canvas.width = innerWidth * dpr;
   canvas.height = innerHeight * dpr;

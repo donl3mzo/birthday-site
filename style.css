@@ -32,7 +32,6 @@ p { margin: 0; }
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-
 /* Hero */
 .hero {
   position: relative;
@@ -65,9 +64,52 @@ p { margin: 0; }
 .hero h1 .name { font-size: 1.25em; color: #fff; }
 .hero .lede {
   max-width: 30rem;
-  margin: 1.5rem auto 2rem;
+  margin: 1.5rem auto;
   font-size: 1.1875rem;
   text-shadow: 0 2px 20px rgba(26, 8, 36, 0.4);
+}
+.birthday-countdown {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(26, 8, 36, 0.18);
+  backdrop-filter: blur(8px);
+}
+.countdown-title {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.countdown-grid div {
+  min-width: 0;
+  padding: 0.65rem 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(26, 8, 36, 0.18);
+}
+.countdown-grid strong,
+.countdown-grid span {
+  display: block;
+}
+.countdown-grid strong {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1;
+}
+.countdown-grid span {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 .btn {
   font: inherit;
