@@ -42,6 +42,40 @@ if (document.getElementById('countdown')) {
   setInterval(updateBirthdayCountdown, 1000);
 }
 
+var birthdaySong = document.getElementById('birthday-song');
+var musicToggle = document.getElementById('music-toggle');
+
+if (birthdaySong && musicToggle) {
+  function updateMusicToggle(isPlaying) {
+    musicToggle.textContent = isPlaying ? '♫ Pause song' : '♫ Play song';
+    musicToggle.setAttribute('aria-label', isPlaying ? 'Pause birthday song' : 'Play birthday song');
+    musicToggle.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+  }
+
+  birthdaySong.addEventListener('play', function () { updateMusicToggle(true); });
+  birthdaySong.addEventListener('pause', function () { updateMusicToggle(false); });
+  birthdaySong.addEventListener('error', function () {
+    musicToggle.textContent = 'Song unavailable';
+    musicToggle.setAttribute('aria-label', 'Birthday song unavailable');
+    musicToggle.disabled = true;
+  });
+
+  musicToggle.addEventListener('click', function () {
+    if (birthdaySong.paused) {
+      birthdaySong.play().catch(function () {
+        musicToggle.textContent = 'Could not play song';
+        musicToggle.setAttribute('aria-label', 'Could not play birthday song');
+      });
+    } else {
+      birthdaySong.pause();
+    }
+  });
+
+  birthdaySong.play().catch(function () {
+    musicToggle.title = 'Autoplay was blocked. Press to play the birthday song.';
+  });
+}
+
 function size() {
   if (!canvas || !ctx) return;
   canvas.width = innerWidth * dpr;

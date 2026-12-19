@@ -69,7 +69,21 @@ p { margin: 0; }
   color: var(--ink);
   background: var(--yellow);
 }
-.brand:focus-visible, .nav-links a:focus-visible {
+.music-toggle {
+  border: 1px solid rgba(255, 247, 238, 0.45);
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.music-toggle:hover, .music-toggle[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--yellow);
+}
+.brand:focus-visible, .nav-links a:focus-visible, .music-toggle:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 3px;
 }
@@ -246,7 +260,9 @@ footer strong { background: var(--sun); -webkit-background-clip: text; backgroun
   .btn { transition: none; }
 }
 @media (max-width: 34rem) {
-  .nav-inner { flex-direction: column; justify-content: center; gap: 0.25rem; padding-block: 0.65rem; }
-  .nav-links { width: 100%; justify-content: center; }
+  .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; padding-block: 0.65rem; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .nav-links { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: center; }
   .nav-links a { padding-inline: 0.7rem; }
+  .music-toggle { grid-column: 2; grid-row: 1; }
 }

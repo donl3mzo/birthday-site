@@ -14,12 +14,13 @@
 
 <nav class="site-nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <a class="brand" href="index.html">Aunt Tilly's Birthday</a>
+    <a class="brand" href="index.html"><strong>Aunt Tilly's Birthday</strong></a>
     <div class="nav-links">
       <a href="index.html">Birthday</a>
       <a href="letter.html">Letter</a>
       <a href="cake.html" aria-current="page">Cake</a>
     </div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Play birthday song" aria-pressed="false">♫ Play song</button>
   </div>
 </nav>
 
@@ -27,7 +28,7 @@
   <div class="wrap">
     <span class="eyebrow">Make a wish</span>
     <h1>Time for cake!</h1>
-    <p class="lede">Close your eyes, think of something wonderful, then blow out the candles.</p>
+    <p class="lede">Close your eyes, think of something you've always wished for, then blow out the candles.</p>
   </div>
 </header>
 
@@ -67,6 +68,7 @@
 <footer>
   <div class="wrap"><p>Made with love for <strong>the best Auntie in the world</strong> and yeah she's a CEO. <strong>Happy birthday!</strong></p></div>
 </footer>
+<audio id="birthday-song" src="bd_song.mp3" preload="auto" loop></audio>
 <script src="script.js"></script>
 </body>
 </html>
